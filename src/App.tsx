@@ -5,6 +5,7 @@ import { WhatsAppButton } from '@/components/layout/whatsapp-button';
 import { AiAssistant } from '@/components/store/ai-assistant';
 import { Toaster } from '@/components/ui/sonner';
 import { useHashRouter } from '@/hooks/use-router';
+import { useVisitTracker } from '@/hooks/use-visit-tracker';
 import { AuthProvider, useAuth } from '@/hooks/use-auth';
 import { CartProvider } from '@/hooks/use-cart';
 import { HomePage } from '@/pages/home';
@@ -37,7 +38,7 @@ import { AdminUsersPage } from '@/pages/admin-users';
 function AppShell() {
   const router = useHashRouter();
   const { path, segments, navigate } = router;
-  const { isPasswordRecovery } = useAuth();
+  const { isPasswordRecovery, isAdmin, loading: authLoading } = useAuth();
 
   useEffect(() => {
     const titles: Record<string, string> = {
@@ -56,6 +57,8 @@ function AppShell() {
   const top = segments[0] ?? '';
   const isAdminRoute = top === 'admin';
   const isAccountRoute = top === 'account';
+
+  useVisitTracker({ authLoading, isAdmin, isAdminRoute });
 
   function renderPage() {
     if (isPasswordRecovery) return <ResetPasswordPage navigate={navigate} />;

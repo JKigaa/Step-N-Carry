@@ -10,6 +10,7 @@ import {
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/hooks/use-auth';
 import { formatKsh } from '@/lib/store-constants';
+import { VisitorStatsBar } from '@/components/admin/visitor-stats';
 
 interface AdminPageProps {
   navigate: (to: string) => void;
@@ -87,6 +88,7 @@ export function AdminPage({ navigate }: AdminPageProps) {
               <p className="text-xs text-muted-foreground">{profile?.email}</p>
             </div>
           </div>
+          <VisitorStatsBar className="hidden md:flex" />
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => navigate('/')}>View Store</Button>
             <DropdownMenu>
@@ -113,6 +115,9 @@ export function AdminPage({ navigate }: AdminPageProps) {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <h1 className="mb-6 text-2xl font-bold">Dashboard</h1>
+
+        {/* Visitor counts: shown in the header on wider screens, here on phones */}
+        <VisitorStatsBar className="mb-6 flex justify-around md:hidden" />
 
         {/* Top stats */}
         <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
