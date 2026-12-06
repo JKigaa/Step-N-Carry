@@ -20,32 +20,36 @@ body {
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222 47% 11%;
+    --background: 210 20% 98%;
+    --foreground: 210 62% 16%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
+    --card-foreground: 210 62% 16%;
     --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 83% 53%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 217 91% 60%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 221 83% 53%;
-    --radius: 0.625rem;
+    --popover-foreground: 210 62% 16%;
+    /* Teal: primary action colour */
+    --primary: 174 76% 34%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 205 30% 94%;
+    --secondary-foreground: 210 62% 16%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 210 18% 42%;
+    /* Gold used sparingly for highlights */
+    --accent: 42 90% 61%;
+    --accent-foreground: 210 62% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 210 22% 90%;
+    --input: 210 22% 88%;
+    --ring: 174 76% 34%;
+    --radius: 0.75rem;
 
-    --chart-1: 221 83% 53%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    /* Deep navy for headings and nav */
+    --navy: 213 62% 16%;
+    --chart-1: 174 76% 34%;
+    --chart-2: 213 62% 16%;
+    --chart-3: 42 90% 61%;
+    --chart-4: 199 60% 40%;
+    --chart-5: 210 18% 42%;
   }
 }
 
@@ -56,6 +60,10 @@ body {
   body {
     @apply bg-background text-foreground;
   }
+  h1, h2, h3, h4 {
+    @apply text-navy;
+    line-height: 1.2;
+  }
 }
 
 html {
@@ -63,24 +71,16 @@ html {
 }
 
 @keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.animate-fade-up {
-  animation: fade-up 0.5s ease-out both;
-}
+.animate-fade-up { animation: fade-up 0.5s ease-out both; }
 
-/* Hide scrollbar on horizontal scrollers */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
+.animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
