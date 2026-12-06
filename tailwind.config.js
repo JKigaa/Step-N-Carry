@@ -55,8 +55,6 @@ export default {
           4: 'hsl(var(--chart-4))',
           5: 'hsl(var(--chart-5))',
         },
-      },
-      colors: {
         navy: {
           DEFAULT: 'hsl(var(--navy))',
           50: '#f4f7fa',
