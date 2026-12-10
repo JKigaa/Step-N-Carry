@@ -29,7 +29,7 @@ export function TrainerDashboardPage({ navigate, path }: { navigate: (to: string
         .select("id, title, level, is_published, course_categories(name), enrolments(count)")
         .order("title");
       if (err) { setError(true); setCourses([]); return; }
-      setCourses(data ?? []);
+      setCourses((data ?? []) as unknown as TrainerCourseRow[] ?? []);
     })();
   }, []);
 

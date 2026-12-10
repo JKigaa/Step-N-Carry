@@ -2,30 +2,35 @@
 
 ## Product intent & audience
 
-- Project is **SkillBridge**, an online course platform: public marketing website + real course catalogue + authentication, evolving into role-based dashboards (student, trainer, admin) in later roadmap stages.
-- Roadmap staged: Stage 1 (public site, catalogue, auth) complete; Stage 2 (role-based dashboards) next.
-- Prices display in **Kenyan Shillings**; contact form and newsletter capture currently confirm to the user but don't send real emails (email service deferred to a later stage).
+- **SkillBridge**, an online course platform in Kenya (prices in KES): public marketing site + course catalogue + auth + role-based dashboards (student, trainer, admin), plus a public opportunities board and certificate verification.
+- All 8 roadmap stages are implemented and wired end to end; the product is considered feature-complete pending user testing.
 
 ## Brand personality & voice
 
-- SkillBridge branding: navy, teal, and gold palette with Inter font and a custom bridge logo (from lucide-react), applied consistently across all pages.
+- Navy, teal, and gold palette with Inter font and a custom bridge logo (lucide-react), applied consistently across every page including dashboards.
 
 ## Visual design & UX direction
 
-- Full public site built: homepage (hero, featured courses, categories, why/how, trainers, testimonials, opportunities band, newsletter), About, Course Catalogue, Course Details, Pricing & Enrolment, Testimonials, Contact, FAQ, Privacy Policy, Terms & Conditions.
-- Catalogue has working search plus filters by category, level, price, duration, and language.
-- Auth flows: sign up, log in, password reset; new accounts land on a sign-in confirmation page.
-- Stack baseline: Vite + React, JSX, Tailwind CSS, shadcn/ui, Lucide React icons (per `.bolt/prompt`); polished, production-quality, non-cookie-cutter designs.
+- Public site: homepage, about, catalogue (search + filters by category/level/price/duration/language), course details, pricing, testimonials, contact, FAQ, privacy, terms.
+- Dashboards: role-based, enforced server-side; students land on their portal, trainers on theirs, admins on admin.
+- Student portal: my courses, learning player (video/reading lessons) with progress tracking, quizzes, results, certificates, payment history.
+- Trainer portal: course overview, content editor (modules/lessons/assessments), student lists, assignment grading queue with scores and feedback.
+- Admin portal: stats, people management, course creation/publishing, enrolment control, payment verification with revenue totals, certificate revocation, opportunity CRUD, announcements, settings.
+- Public opportunities board with search/type filters, linked from the main nav; public certificate verification page by certificate number.
+- Stack baseline: Vite + React, JSX, Tailwind, shadcn/ui, lucide-react (per `.bolt/prompt`); polished, production-quality, non-cookie-cutter designs.
 
 ## Decisions, constraints & rationale
 
-- Course content (12 published courses, 3 free, 10 categories) and 4 trainer profiles are stored in the **database**, not hardcoded.
-- A Tailwind config collision (two `colors` blocks) was merged into one during Stage 1; build is green.
-- Old shoe store code remains archived in `archive/` for reference; shadcn/ui kit, styling setup, and database connection kept intact.
-- Email sending is deferred until the email service is configured — forms only confirm to the user for now.
+- Course content (12 published courses, 3 free, 10 categories) and trainer profiles live in the **database**, not hardcoded.
+- Quiz grading happens on the server; correct answers are never sent to the browser.
+- Certificates auto-issue when a student completes all lessons and passes all quizzes; can be revoked by admins.
+- Trainer access granted by promoting a person from the admin Trainers page (no direct trainer signup).
+- Payments are recorded and admin-verified only — real M-Pesa/card processing needs provider credentials first.
+- Email sending deferred until an email service is connected; forms confirm on screen only.
+- Old shoe store code archived in `archive/` for reference; a Tailwind config colors-block collision was merged earlier and build is green.
 
 ## Open questions & assumptions
 
-- User has not yet done a visual pass on the live pages (assistant cannot click through in this environment); pending user confirmation before Stage 2.
-- Stage 2 scope: role-based protected dashboards for students, trainers, administrators — user hasn't yet given the go-ahead.
-- Assumption: roadmap stages and KES pricing were briefed by the user earlier; archive folder contents may be revisited if relevant.
+- User has been given a suggested test path (student account → enrol in free course → lesson + quiz → certificate → verify number) but hasn't confirmed the visual pass yet.
+- Real payments and outgoing email both blocked on external credentials the user must supply.
+- Assumption: roadmap stages and KES pricing were briefed by the user; archive folder may be revisited if relevant.

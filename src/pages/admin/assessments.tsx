@@ -18,7 +18,7 @@ export function AdminAssessmentsPage({ navigate, path }: { navigate: (to: string
         .select("id, title, type, pass_score, courses(title)")
         .order("title");
       if (err) { setError(err.message); setRows([]); return; }
-      setRows((data ?? []).map((d) => ({
+      setRows((data ?? []).map((d: any) => ({
         id: d.id, title: d.title, type: d.type, pass_score: d.pass_score,
         courses: d.courses ? { title: d.courses.title } : null,
       })));

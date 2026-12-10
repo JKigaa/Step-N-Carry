@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 
 interface Row {
   id: string; title: string; organisation: string; opportunity_type: string; country: string;
-  arrangement: string; is_published: boolean; deadline: string | null;
+  city: string | null; arrangement: string; is_published: boolean; deadline: string | null;
 }
 
 const EMPTY = {
@@ -32,10 +32,10 @@ export function AdminOpportunitiesPage({ navigate, path }: { navigate: (to: stri
   async function load() {
     const { data, error: err } = await supabase
       .from("opportunities")
-      .select("id, title, organisation, opportunity_type, country, arrangement, is_published, deadline")
+      .select("id, title, organisation, opportunity_type, country, city, arrangement, is_published, deadline")
       .order("created_at", { ascending: false });
     if (err) { setError(err.message); setRows([]); return; }
-    setRows(data ?? []); setError(null);
+    setRows((data ?? []).map((d: any) => ({ id: d.id, title: d.title, organisation: d.organisation, opportunity_type: d.opportunity_type, country: d.country, city: d.city, arrangement: d.arrangement, is_published: d.is_published, deadline: d.deadline }))); setError(null);
   }
   useEffect(() => { document.title = "Opportunity Management - SkillBridge"; load(); }, []);
 

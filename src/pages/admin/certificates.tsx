@@ -22,7 +22,7 @@ export function AdminCertificatesPage({ navigate, path }: { navigate: (to: strin
       .select("id, certificate_number, issued_at, revoked, profiles(full_name), courses(title)")
       .order("issued_at", { ascending: false });
     if (err) { setError(err.message); setRows([]); return; }
-    setRows((data ?? []).map((d) => ({
+    setRows((data ?? []).map((d: any) => ({
       id: d.id, certificate_number: d.certificate_number, issued_at: d.issued_at, revoked: d.revoked,
       profiles: d.profiles ? { full_name: d.profiles.full_name } : null,
       courses: d.courses ? { title: d.courses.title } : null,

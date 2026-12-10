@@ -23,7 +23,7 @@ export function AdminPaymentsPage({ navigate, path }: { navigate: (to: string) =
       .select("id, amount, currency, method, reference, status, created_at, profiles(full_name), courses(title)")
       .order("created_at", { ascending: false });
     if (err) { setError(err.message); setRows([]); return; }
-    setRows((data ?? []).map((d) => ({
+    setRows((data ?? []).map((d: any) => ({
       id: d.id, amount: d.amount, currency: d.currency, method: d.method, reference: d.reference,
       status: d.status, created_at: d.created_at,
       profiles: d.profiles ? { full_name: d.profiles.full_name } : null,

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { PortalLayout } from "@/components/layout/portal-layout";
 import { PortalGuard } from "@/components/store/portal-guard";
 import { ADMIN_LINKS } from "@/pages/admin/dashboard";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { fetchTable, updateRow } from "@/lib/admin-api";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";

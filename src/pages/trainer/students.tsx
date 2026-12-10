@@ -22,7 +22,7 @@ export function TrainerStudentsPage({ navigate, path }: { navigate: (to: string)
         .select("id, status, enrolled_at, profiles(full_name), courses(title)")
         .order("enrolled_at", { ascending: false });
       if (err) { setError(true); setRows([]); return; }
-      setRows((data ?? []).map((d) => ({
+      setRows((data ?? []).map((d: any) => ({
         id: d.id, status: d.status, enrolled_at: d.enrolled_at,
         profiles: d.profiles ? { full_name: d.profiles.full_name } : null,
         courses: d.courses ? { title: d.courses.title } : null,
